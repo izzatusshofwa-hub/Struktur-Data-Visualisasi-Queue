@@ -1,0 +1,56 @@
+import time
+import os
+from collections import deque
+
+# ===== WARNA =====
+GREEN = "\033[42m   \033[0m"  # dilayani
+BLUE = "\033[44m   \033[0m"   # antrian
+WHITE = "\033[47m   \033[0m"  # kosong
+
+# queue
+antrian = deque()
+
+# tampilkan animasi
+def tampilkan():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+    print("=== SIMULASI ANTRIAN (QUEUE) ===\n")
+
+    panjang = 8
+
+    for i in range(panjang):
+        if i < len(antrian):
+            if i == 0:
+                print(GREEN, end=" ")
+            else:
+                print(BLUE, end=" ")
+        else:
+            print(WHITE, end=" ")
+
+    print("\n")
+
+# simulasi
+def simulasi():
+    # orang masuk
+    for i in range(1, 6):
+        antrian.append(f"O{i}")
+        tampilkan()
+        print(f"Orang {i} masuk antrian")
+        time.sleep(1)
+
+    # proses keluar
+    while antrian:
+        tampilkan()
+        print(f"{antrian[0]} sedang dilayani...")
+        time.sleep(1.5)
+
+        keluar = antrian.popleft()
+        tampilkan()
+        print(f"{keluar} selesai dilayani")
+        time.sleep(1)
+
+    tampilkan()
+    print("Antrian kosong")
+
+# run
+simulasi()
