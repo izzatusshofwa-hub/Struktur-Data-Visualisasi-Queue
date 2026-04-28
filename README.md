@@ -28,12 +28,3 @@ Program menampilkan antrian dalam bentuk warna:
 
 Animasi ditampilkan di terminal dengan pergerakan sederhana setiap beberapa detik.
 
----
-
-## Penjelasan Kode
-
-### 1. Import Library
-```python
-import time
-import os
-from collections import deque
